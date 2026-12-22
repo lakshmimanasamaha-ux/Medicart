@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "MainModule",
+      "request": "launch",
+      "mainClass": "com.medicart.main.MainModule",
+      "projectName": "com.medicart-medicart-final"
+    },
+    {
+      "type": "java",
+      "name": "Run MediCart MainModule",
+      "request": "launch",
+      "mainClass": "com.medicart.main.MainModule",
+      "projectName": "medicart-final"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+target/
+src/main/resources/db.properties
+*.log
+.idea/
+.classpath
+.project
+.settings/

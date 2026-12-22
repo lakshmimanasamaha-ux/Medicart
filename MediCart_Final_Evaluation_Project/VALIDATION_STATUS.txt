@@ -1,0 +1,26 @@
+MEDICART FINAL EVALUATION PROJECT – VALIDATION STATUS
+=====================================================
+
+PASS: Production Java source compiled with JDK 21 (javac --release 21).
+PASS: JUnit test source syntax compiled against temporary JUnit/Mockito API stubs.
+      This is a syntax check only; it is NOT an actual JUnit execution.
+PASS: Domain smoke checks passed for polymorphism, prescription hold/approval,
+      duplicate verification protection, order total calculation and warehouse stock reservation.
+PASS: MainModule startup and clean Exit smoke test passed. No database was configured,
+      so the menu displayed the expected database-not-configured guidance.
+
+NOT RUN: `mvn clean test` – Maven is not installed in the preparation environment.
+NOT RUN: Live MySQL integration – no MySQL server or configured credentials were available.
+
+BEFORE EVALUATION:
+1. Install JDK 21+, Maven 3.8+ and MySQL 8+.
+2. Execute sql/sprint1_schema_and_seed.sql in MySQL Workbench.
+   WARNING: it drops and recreates medicartdb.
+3. Copy src/main/resources/db.properties.example to db.properties and enter local credentials.
+4. Run `mvn clean test` and confirm the Surefire report shows all tests passing.
+5. Run `mvn package` and `java -jar target/medicart-final-1.0.0.jar`.
+6. Exercise all six CRUD menus, prescription verification, order shipment hold,
+   reports and concurrency demonstrations.
+
+TEST SOURCE COUNT: 36 @Test methods plus one parameterised method with four values
+(40 test invocations when executed by JUnit 5).

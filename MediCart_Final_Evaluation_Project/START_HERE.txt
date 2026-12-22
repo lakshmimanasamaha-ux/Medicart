@@ -1,0 +1,18 @@
+MEDICART – START HERE
+====================
+
+1. Extract the ZIP.
+2. Open the extracted MediCart_Final_Evaluation_Project folder in VS Code.
+   Select the folder that contains pom.xml.
+3. Install JDK 21+, Maven 3.8+ and MySQL 8+.
+4. Run sql/sprint1_schema_and_seed.sql in MySQL Workbench.
+   WARNING: the script drops and recreates medicartdb.
+5. Copy src/main/resources/db.properties.example to db.properties.
+6. Enter your MySQL username and password in db.properties.
+7. In the VS Code terminal run:
+       mvn clean test
+       mvn package
+       java -jar target/medicart-final-1.0.0.jar
+8. Read README.md for all modules and docs/PRESENTATION_AND_DEMO.md for the evaluation walkthrough.
+
+The app is a Java console application. It does not require a browser.
