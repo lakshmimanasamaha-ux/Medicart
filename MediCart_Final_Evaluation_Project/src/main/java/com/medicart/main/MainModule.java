@@ -3,7 +3,6 @@ package com.medicart.main;
 import com.medicart.dao.*;
 import com.medicart.entity.*;
 import com.medicart.exception.*;
-import com.medicart.util.ConcurrencyDemo;
 import com.medicart.util.DBConnection;
 import com.medicart.util.DatabaseContext;
 import com.medicart.util.ReportGenerator;
@@ -11,9 +10,7 @@ import com.medicart.util.ReportGenerator;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Scanner;
 
 public class MainModule {
@@ -49,7 +46,6 @@ public class MainModule {
                     case 6 -> orderMenu();
                     case 7 -> domainDemo();
                     case 8 -> reportMenu();
-                    case 9 -> concurrencyDemo();
                     case 0 -> running = false;
                     default -> System.out.println("Invalid menu option.");
                 }
@@ -334,30 +330,6 @@ public class MainModule {
         }
     }
 
-    private static void concurrencyDemo() {
-        List<Warehouse> warehouses = WAREHOUSES.getAllWarehouses();
-        List<Medicine> medicines = MEDICINES.getAllMedicines();
-        List<Stock> stocks = STOCKS.getAllStocks();
-        Map<Integer, List<Stock>> stockByWarehouse = new HashMap<>();
-        for (Stock stock : stocks) {
-            stockByWarehouse.computeIfAbsent(stock.getWarehouseId(), ignored -> new java.util.ArrayList<>())
-                    .add(stock);
-        }
-
-        try (ConcurrencyDemo demo = new ConcurrencyDemo()) {
-            List<OrderItem> sampleOrderItems = medicines.stream()
-                    .limit(3)
-                    .map(medicine -> new OrderItem(medicine, 1))
-                    .toList();
-            if (!sampleOrderItems.isEmpty()) {
-                demo.parallelWarehouseStockLookup(warehouses, stockByWarehouse, sampleOrderItems);
-            }
-            demo.bulkExpirySweep(medicines, 30);
-            demo.processPrescriptionQueue(REPORTS.getPendingPrescriptions(
-                    PRESCRIPTIONS.getAllPrescriptions()), 101);
-            demo.loadDashboard(stocks, medicines, PRESCRIPTIONS.getAllPrescriptions(), ORDERS.getAllOrders());
-        }
-    }
 
     private static String read(String prompt) {
         System.out.print(prompt);
